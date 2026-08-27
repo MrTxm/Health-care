@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healthcare | Sign In</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="modern.css">
+</head>
+<body class="login-page">
+
+    <nav class="navbar navbar-expand-lg fixed-top site-navbar" data-nav-target="navbarNav">
+            <div class="container-fluid">
+                <a href="Index.html" class="navbar-brand col-lg-8"><img src="Photos & icons/Logo.png" height="70px"></a>
+
+                <button class="navbar-toggler" type="button" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse " id="navbarNav">
+                    <!-----In this class there are lot of names those a costemized by the bootstrap if you saw that name they assigned some css style ---->
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#about">About Us</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#Doctors">Doctors</a></li>
+                        <li class="nav-item"><a class="nav-link" href="Index.html#contact">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <button type="button" class="site-login-btn" onclick="loginRedirect()">Login</button>
+                    <!---In this button i used onclick event under that script window.location.href="html file name " if we click login it will open the file thate we mention in the href location-->
+                    <script>
+                        function loginRedirect() {
+                                        window.location.href = "login.html";
+                        }; 
+                    </script>
+                </div>
+            </div>
+
+        </nav>
+        
+    <div class="background"><img src="Photos & icons/bg.avif" width="100%" height="100%" ></div>
+    <div class="container">
+        <div class="content">
+            <img class="login-brand" src="Photos & icons/Logo.png" alt="Healthcare logo">
+        </div>
+        <div class="container-sm logreg-box">
+            <div class="form-box login">
+                <form id="loginForm" action="#">
+                    <h2>Sign In</h2>
+
+                    <div class="input-box">
+                        <select class="slct" id="role">
+                            <option>Admin</option>
+                            <option>Doctor</option>
+                            <option>Receptionist</option>
+                        </select>
+                    </div>
+                    <div class="input-box">
+                        <span class="iconl"><i class='bx bxs-envelope'></i></span>
+                        <input type="text" autocomplete="username" id="loginUsername" required>
+                        <label for="loginUsername">Username</label>
+                    </div>
+                    <div class="input-box">
+                        <span class="iconl"><i class='bx bxs-lock-alt'></i></span>
+                        <input type="password" autocomplete="current-password" id="loginPassword" required>
+                        <label for="registerPassword">Password</label>
+                    </div>
+                    <div class="remeber-forget">
+                        <label><input type="checkbox">Remeber Me</label>
+                        <a href="#">Forget password?</a>
+                    </div>
+
+                    <div id="error-message" class="error-message" role="alert" aria-live="polite"></div>
+                    <button type="submit" class="btnSI">Sign In</button>
+                    <div class="login-register">
+                        <p>Don't have an account? <a href="#" class="register-Link">Sign up</a></p>
+                    </div>
+                </form>
+            </div>
+            <div class="form-box Register">
+                <form id="registerForm" action="#">
+                    <h2>Sign Up</h2>
+                    <div class="input-box">
+                        <span class="iconl"><i class='bx bxs-envelope'></i></span>
+                        <input type="text" autocomplete="name" id="registerUsername" required>
+                        <label for="registerUsername">Name</label>
+                    </div>
+                    <div class="input-box">
+                        <span class="iconl"><i class='bx bxs-lock-alt'></i></span>
+                        <input type="password" autocomplete="new-password" id="registerPassword" required>
+                        <label for="loginPassword">Password</label>
+                    </div>
+                    <div class="remeber-forget">
+                        <label><input type="checkbox">I agree to the terms & conditions </label>
+
+                    </div>
+
+                    <button type="submit" class="btnSI">Sign Up</button>
+                    <div class="login-register">
+                        <p>Already have an account?<a href="#" class="login-Link">Sign In</a></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        </section>
+    </div>
+    <script src="log.js">
+
+    </script>
+    
+    <script src="modern.js"></script>
+</body>
+</html>
+
+

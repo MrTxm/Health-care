@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard Panel</title>
+  <link rel="stylesheet" href="bootstrp.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/chartist.js/latest/chartist.min.css">
+  <link rel="stylesheet" href="Adddoc.css">
+  <style>
+    .sidebar {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 100;
+      padding: 90px 0 0;
+      box-shadow: inset -1px 0 0 rgba(0, 0, 0, .1);
+      z-index: 99;
+    }
+
+    .dropdown-menu {
+      list-style: none;
+      margin: 0;
+      padding-left: 1.5rem;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, opacity 0.4s ease;
+      opacity: 0;
+    }
+
+    .dropdown-menu li {
+      margin: 8px 0;
+    }
+
+    .dropdown-menu li a {
+      text-decoration: none;
+      color: #444;
+      font-size: 14px;
+      transition: color 0.3s;
+    }
+
+    .dropdown-menu li a:hover {
+      color: #007bff;
+    }
+
+
+    .dropdown-menu.show {
+      max-height: 500px;
+      opacity: 1;
+    }
+
+    .dropdown-arrow {
+      float: right;
+      transition: transform 0.3s ease;
+    }
+
+    .nav-link.active .dropdown-arrow {
+      transform: rotate(180deg);
+    }
+
+    .nav-item {
+      position: relative;
+    }
+
+    @media (max-width: 767.98px) {
+      .sidebar {
+        top: 11.5rem;
+        padding: 0;
+      }
+    }
+
+    .navbar {
+      box-shadow: inset 0 -1px 0 rgba(0, 0, 0, .1);
+    }
+
+    @media (min-width: 767.98px) {
+      .navbar {
+        top: 0;
+        position: sticky;
+        z-index: 999;
+      }
+
+      .footer {
+        bottom: 0;
+        position: sticky;
+        z-index: 999;
+      }
+    }
+
+    .sidebar .nav-link {
+      color: #333;
+    }
+
+    .sidebar .nav-link.active {
+      color: #0d6efd;
+    }
+  </style>
+  <link rel="stylesheet" href="modern.css">
+</head>
+
+<body class="dashboard-page p-0">
+  <nav class="navbar navbar-light bg-light p-2">
+    <div class="d-flex col-12 col-md-3 col-lg-2 mb-2 mb-lg-0 flex-wrap flex-md-nowrap justify-content-between">
+      <a class="navbar-brand" href="Index.html">
+        <img src="Photos & icons/Logo.png" height="70px">
+      </a>
+      <button class="navbar-toggler d-md-none collapsed mb-1 sidebar-toggler" type="button" data-toggle="collapse"
+        data-target="#sidebar" aria-controls="sidebar" aria-expanded="false" aria-label="Toggle navigation" data-sidebar-target="sidebar">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+    </div>
+    <div class="col-12 col-md-10 col-lg-2">
+      <h2>Reception</h2>
+    </div>
+    <div class="col-12 col-md-5 col-lg-8 d-flex align-items-center justify-content-md-end  mt-md-0">
+      <div class="dropdown">
+        <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown"
+          aria-expanded="false">
+          Hello, Admin
+        </button>
+        <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+          <li><a class="dropdown-item" href="#">Settings</a></li>
+          <li><a class="dropdown-item" href="Index.html">Sign out</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <!-------Nav Dash Board------->
+
+  <div class="container-sm">
+    <div class="row">
+      <nav id="sidebar" class="col-md-3 col-lg-2 d-md-block bg-light sidebar collapse mt-4 ">
+        <div class="position-fixed">
+          <ul class="nav flex-column ">
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="#Dashhome" onclick="showSection('Dashhome')">
+                <!---this line is for icon that i used in the side bar-->
+                <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                  class="feather feather-home">
+                  <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                  <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+                <span class="ml-3">Dashboard</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#BillingSection" onclick="showSection('BillingSection')">
+                <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                  class="feather feather-shopping-cart">
+                  <circle cx="9" cy="21" r="1"></circle>
+                  <circle cx="20" cy="21" r="1"></circle>
+                  <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                </svg>
+                <span class="ml-3">Billing Section</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#Register" onclick="showSection('Register')">
+                <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                  class="feather feather-users">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+                <span class="ml-3">Patient Register</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#Appoinmentlist" onclick="showSection('Appoinmentlist')">
+                <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                  class="feather feather-bar-chart-2">
+                  <line x1="18" y1="20" x2="18" y2="10"></line>
+                  <line x1="12" y1="20" x2="12" y2="4"></line>
+                  <line x1="6" y1="20" x2="6" y2="14"></line>
+                </svg>
+                <span class="ml-3">Appoinment List</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="javascript:void(0);" class="nav-link" onclick="toggleDropdown('employeeDropdown')">
+                <svg xmlns="http://www.w3.org/2000/svg" style="margin-right: 8px;" width="30" height="30"
+                  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" class="feather feather-users">
+                  <path d="M17 21v-2a4 4 0 0 0-3-3.87" />
+                  <path d="M7 21v-2a4 4 0 0 1 3-3.87" />
+                  <circle cx="12" cy="7" r="4" />
+                </svg>
+                <span class="ml-2">Employees</span>
+                <span class="dropdown-arrow">▼</span>
+              </a>
+
+              <ul id="employeeDropdown" class="dropdown-menu" style="width: 100%; text-align: center;">
+                <li><a href="#Staffs" onclick="showSection('Staffs')">Doctors</a></li>
+                <li><a href="#Nurses" onclick="showSection('Nurses')">Nurses</a></li>
+              </ul>
+
+              <script>
+                function toggleDropdown(id) {
+                  const dropdown = document.getElementById(id);
+                  const link = dropdown.previousElementSibling;
+
+                  dropdown.classList.toggle('show');
+                  link.classList.toggle('active');
+                }
+              </script>
+
+            </li>
+
+
+            <li class="nav-item">
+              <a class="nav-link" href="#Patient" onclick="showSection('Patient')">
+                <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                  class="feather feather-layers">
+                  <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                  <polyline points="2 17 12 22 22 17"></polyline>
+                  <polyline points="2 12 12 17 22 12"></polyline>
+                </svg>
+                <span class="ml-3">Online Appoinment</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#Management" onclick="showSection('Management')">
+                <!---this line is for icon that i used in the side bar-->
+                <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor"
+                  class="bi bi-person-gear" viewBox="0 0 16 16">
+                  <path
+                    d="M11 5a3 3 0 1 1-6 0 3 3 0 0 1 6 0M8 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4m.256 7a4.5 4.5 0 0 1-.229-1.004H3c.001-.246.154-.986.832-1.664C4.484 10.68 5.711 10 8 10q.39 0 .74.025c.226-.341.496-.65.804-.918Q8.844 9.002 8 9c-5 0-6 3-6 4s1 1 1 1zm3.63-4.54c.18-.613 1.048-.613 1.229 0l.043.148a.64.64 0 0 0 .921.382l.136-.074c.561-.306 1.175.308.87.869l-.075.136a.64.64 0 0 0 .382.92l.149.045c.612.18.612 1.048 0 1.229l-.15.043a.64.64 0 0 0-.38.921l.074.136c.305.561-.309 1.175-.87.87l-.136-.075a.64.64 0 0 0-.92.382l-.045.149c-.18.612-1.048.612-1.229 0l-.043-.15a.64.64 0 0 0-.921-.38l-.136.074c-.561.305-1.175-.309-.87-.87l.075-.136a.64.64 0 0 0-.382-.92l-.148-.045c-.613-.18-.613-1.048 0-1.229l.148-.043a.64.64 0 0 0 .382-.921l-.074-.136c-.306-.561.308-1.175.869-.87l.136.075a.64.64 0 0 0 .92-.382zM14 12.5a1.5 1.5 0 1 0-3 0 1.5 1.5 0 0 0 3 0" />
+                </svg>
+                <span class="ml-3">Management</span>
+              </a>
+            </li><br><br><br><br><br><br><br><br><br><br><br>
+            <li class="nav-item" style="justify-items: end;">
+              <a class="nav-link" href="Index.html">
+                <img src="Photos & icons/box-arrow-right.svg" width="45" height="45" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+                <span class="ml-3" style="font-size: 25px;">Logout</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+
+      <!---------Dash board details ----------->
+
+      <section id="Dashhome" class="dashboard-section active">
+        <main class="col-lg-9 ml-sm-auto col-lg-11 px-md-5 py-4">
+          
+          <div class="bg-se">
+            <h2>Welcome back, Admin!</h2>
+            <p>This is the overview of the HEALTH CARE Center</p>
+            <div class="row my-3">
+              <div class="col-12 col-md-6 col-m-3 mb-4 mb-lg-3">
+                <div class="card">
+                  <h5 class="card-header">Overall visitors</h5>
+                  <div class="card-body">
+                    <h5 class="card-title">10.525</h5>
+                    <p class="card-text">Data obtained for the last 7 days from 2,545 visitors to 5,458 visitors</p>
+                    <p class="card-text text-success">18.2% increase since last month</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 col-md-6 mb-4 mb-lg-0 col-lg-3">
+                <div class="card">
+                  <h5 class="card-header">Total patient</h5>
+                  <div class="card-body bg-light">
+                    <h5 class="card-title">5754</h5>
+                    <p class="card-text">Feb 1 - Apr 1, United States</p>
+                    <p class="card-text text-success">4.6% increase since last month</p>
+                  </div>
+                </div>
+              </div>
+              
+            </div>
+          </div>
+          <!-----table section----->
+          <div class="row">
+              <div class="col-12 col-m-8 mb-4 mb-lg-0">
+                <div class="card">
+                  <h5 class="card-header">Last week Entries</h5>
+                  <div class="card-body">
+                    <div class="table-responsive">
+                      <table class="table">
+                        <thead>
+                          <tr>
+                            <th scope="col">Patient ID</th>
+                            <th scope="col">Patient Name</th>
+                            <th scope="col">G-mail</th>
+                            <th scope="col">Bill amount</th>
+                            <th scope="col">Date</th>
+                            <th scope="col"></th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <th scope="row">1705</th>
+                            <td>Harry</td>
+                            <td>johny@gmail.com</td>
+                            <td>LKR 2350.00</td>
+                            <td>April 30 2025</td>
+                            <div class="bodytrans">
+                              <td><button onclick="openModal()" class="btn btn-sm btn-primary">View</button></td>
+                            </div>
+                          </tr>
+                          <tr>
+                            <th scope="row">1706</th>
+                            <td>Pixela</td>
+                            <td>monroe@company.com</td>
+                            <td>LKR 3254.00</td>
+                            <td>April 29 2025</td>
+                            <td><button onclick="openPixela()" class="btn btn-sm btn-primary">View</button></td>
+                          </tr>
+                          <tr>
+                            <th scope="row">1707</th>
+                            <td>Volt</td>
+                            <td>didoe@gmail.com</td>
+                            <td>LKR 5421.00</td>
+                            <td>Aug 28 2020</td>
+                            <td><button onclick="openvolt()" class="btn btn-sm btn-primary">View</button></td>
+                          </tr>
+                          <tr>
+                            <th scope="row">1708</th>
+                            <td>Maari</td>
+                            <td>jacmonroe@company.com</td>
+                            <td>LKR 1254.00</td>
+                            <td>Aug 28 2020</td>
+                            <td><a href="#" class="btn btn-sm btn-primary">View</a></td>
+                          </tr>
+                          <tr>
+                            <th scope="row">1709</th>
+                            <td>Batman</td>
+                            <td>batman.boom@gmail.com</td>
+                            <td>LKR 2534.00</td>
+                            <td>Aug 27 2020</td>
+                            <td><a href="#" class="btn btn-sm btn-primary">View</a></td>
+                          </tr>
+                          <tr>
+                            <th scope="row">1708</th>
+                            <td>Leo Dhas</td>
+                            <td>jacob.monroe@company.com</td>
+                            <td>LKR 10000.00</td>
+                            <td>Aug 28 2020</td>
+                            <td><a href="#" class="btn btn-sm btn-primary">View</a></td>
+                          </tr>
+                        </tbody>
+                      </table>
+
+                      <div class="hbody">
+                        <div class="modal" id="profileModal">
+                          <div class="modal-content">
+                            <div class="profile-photo">
+
+                            </div>
+                            <h2>Harry</h2>
+                            <h3>Patient ID: 1705</h3>
+                            <div class="info">
+                              <p><span class="label">Age:</span> 30</p>
+                              <p><span class="label">Gender:</span> Male</p>
+                              <p><span class="label">Email:</span> johny@gmail.com</p>
+                              <p><span class="label">Contact:</span> +94712345678</p>
+                              <p><span class="label">Date of Visit:</span> April 30, 2025</p>
+                              <p><span class="label">Symptoms:</span> Fever, Cough</p>
+                              <p><span class="label">Diagnosis:</span> Common Cold</p>
+                              <p><span class="label">Prescribed Medication:</span> Paracetamol</p>
+                              <p><span class="label">Allergies:</span> None</p>
+                              <p><span class="label">Next Appointment:</span> May 10, 2025</p>
+                            </div>
+                            <div class="btn-grp">
+                              <button class="print-btn" onclick="window.print()">Print</button>
+                              <button class="close-btn" onclick="closeModal()">Close</button>
+                            </div>
+
+                          </div>
+                        </div>
+                      </div>
+                      <script>
+                        function openModal() {
+                          document.getElementById('profileModal').style.display = 'flex';
+                          document.getElementById('mainContent').classList.add('blur');
+                        }
+
+                        function closeModal() {
+                          document.getElementById('profileModal').style.display = 'none';
+                          document.getElementById('mainContent').classList.remove('blur');
+                        }
+                        function printModal() {
+                          const printContents = document.getElementById('printSection').innerHTML;
+                          const originalContents = document.body.innerHTML;
+                          document.body.innerHTML = printContents;
+                          window.print();
+                          document.body.innerHTML = originalContents;
+                          location.reload(); // reload to restore page after print
+                        }
+
+                      </script>
+
+                      <div class="hbody">
+                        <div class="modal" id="PixelaModal">
+                          <div class="modal-content">
+                            <div class="profile-photo">
+
+                            </div>
+                            <h2>Pixela</h2>
+                            <h3>Patient ID: 1706</h3>
+                            <div class="info">
+                              <p><span class="label">Age:</span> 24</p>
+                              <p><span class="label">Gender:</span> Female</p>
+                              <p><span class="label">Email:</span> monroe@company.com</p>
+                              <p><span class="label">Contact:</span> +94756541783</p>
+                              <p><span class="label">Date of Visit:</span> April 29, 2025</p>
+                              <p><span class="label">Symptoms:</span> Fever</p>
+                              <p><span class="label">Diagnosis:</span> High Cold</p>
+                              <p><span class="label">Prescribed Medication:</span> Paracetamol & Centirizine</p>
+                              <p><span class="label">Allergies:</span> Penicillin </p>
+                              <p><span class="label">Next Appointment:</span> May 13, 2025</p>
+                            </div>
+                            <div class="btn-grp">
+                              <button class="print-btn" onclick="window.print()">Print</button>
+                              <button class="close-btn" onclick="PixelaModal()">Close</button>
+                            </div>
+
+                          </div>
+                        </div>
+                      </div>
+                      <script>
+                        function openPixela() {
+                          document.getElementById('PixelaModal').style.display = 'flex';
+                          document.getElementById('mainContent').classList.add('blur');
+                        }
+
+                        function PixelaModal() {
+                          document.getElementById('PixelaModal').style.display = 'none';
+                          document.getElementById('mainContent').classList.remove('blur');
+                        }
+                        function printModal() {
+                          const printContents = document.getElementById('printSection').innerHTML;
+                          const originalContents = document.body.innerHTML;
+                          document.body.innerHTML = printContents;
+                          window.print();
+                          document.body.innerHTML = originalContents;
+                          location.reload(); // reload to restore page after print
+                        }
+
+                      </script>
+
+
+                      <div class="hbody">
+                        <div class="modal" id="voltModal">
+                          <div class="modal-content">
+                            <div class="profile-photo">
+
+                            </div>
+                            <h2>Volt</h2>
+                            <h3>Patient ID: 1707</h3>
+                            <div class="info">
+                              <p><span class="label">Age:</span> 40</p>
+                              <p><span class="label">Gender:</span> Male</p>
+                              <p><span class="label">Email:</span> didoe@gmail.comm</p>
+                              <p><span class="label">Contact:</span> +94709865437</p>
+                              <p><span class="label">Date of Visit:</span> April 29 2025</p>
+                              <p><span class="label">Symptoms:</span>Body Pain </p>
+                              <p><span class="label">Diagnosis:</span>Viral Fever And Muscle Strain</p>
+                              <p><span class="label">Prescribed Medication:</span> Paracetamol,Ibuprofen & ORS </p>
+                              <p><span class="label">Allergies:</span>None </p>
+                              <p><span class="label">Next Appointment:</span> May 8, 2025</p>
+                            </div>
+                            <div class="btn-grp">
+                              <button class="print-btn" onclick="window.print()">Print</button>
+                              <button class="close-btn" onclick="voltModal()">Close</button>
+                            </div>
+
+                          </div>
+                        </div>
+                      </div>
+                      <script>
+                        function openvolt() {
+                          document.getElementById('voltModal').style.display = 'flex';
+                          document.getElementById('mainContent').classList.add('blur');
+                        }
+
+                        function voltModal() {
+                          document.getElementById('voltModal').style.display = 'none';
+                          document.getElementById('mainContent').classList.remove('blur');
+                        }
+                        function printModal() {
+                          const printContents = document.getElementById('printSection').innerHTML;
+                          const originalContents = document.body.innerHTML;
+                          document.body.innerHTML = printContents;
+                          window.print();
+                          document.body.innerHTML = originalContents;
+                          location.reload(); // reload to restore page after print
+                        }
+
+                      </script>
+                      <style>
+                        .hbody {
+                          font-family: Arial, sans-serif;
+                          margin: 0;
+                          background: #f4f4f4;
+                        }
+
+                        /* Blur effect when modal is open */
+                        .blur {
+                          filter: blur(4px);
+                          pointer-events: none;
+                        }
+
+                        .container {
+                          padding: 20px;
+                        }
+
+                        .view-btn {
+                          padding: 10px 15px;
+                          background-color: #007bff;
+                          color: white;
+                          border: none;
+                          border-radius: 5px;
+                          cursor: pointer;
+                        }
+
+                        /* Modal styles */
+                        .modal {
+                          display: none;
+                          position: fixed;
+                          z-index: 999;
+                          left: 0;
+                          top: 0;
+                          width: 100%;
+                          height: 100%;
+                          background: rgba(0, 0, 0, 0.5);
+                          justify-content: center;
+                          align-items: center;
+                        }
+
+                        .modal-content {
+                          background: white;
+                          padding: 30px;
+                          border-radius: 10px;
+                          width: 400px;
+                          max-width: 90%;
+                          box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+                        }
+
+                        .profile-photo {
+                          text-align: center;
+                        }
+
+                        .profile-photo img {
+                          width: 100px;
+                          border-radius: 50%;
+                        }
+
+                        .modal-content h2 {
+                          text-align: center;
+                          margin: 10px 0;
+                        }
+
+                        .info p {
+                          margin-right: 5px;
+                          color: black;
+                        }
+                        .info label {
+                          margin-left: 0%;
+                          color: black;
+                        }
+
+                        .close-btn {
+                          margin: 15px auto 0;
+                          background: red;
+                          color: white;
+                          border: none;
+                          width: 100%;
+                          padding: 10px;
+                          border-radius: 5px;
+                          cursor: pointer;
+                        }
+
+                        .print-btn {
+                          background: green;
+                          color: white;
+                          width: 100%;
+                          border: none;
+                          padding: 10px;
+                          margin: 15px auto 0;
+                          border-radius: 5px;
+                          cursor: pointer;
+                        }
+
+                        .btn-grp {
+                          display:flexbox;
+                          justify-content: center;
+                          margin-top: 20px;
+                        }
+                      </style>
+                      <a onclick="goToNewPage()" class="btn btn-block btn-light">View all</a>
+                  </div>
+                  <script type="text/javascript">
+                    function goToNewPage() {
+                      window.location.href = "dashtable.html";
+                    }
+                  </script>
+                    </div>
+        </main>
+
+      </section>
+
+
+      <section id="BillingSection" class="dashboard-section">
+        <div class="col-lg-9 ml-sm-auto col-lg-11 px-md-5 py-4">
+
+          <style>
+            body {
+              font-family: Arial, sans-serif;
+              background-color: #f4f4f4;
+              padding: 20px;
+            }
+
+
+            .container {
+              background: #fff;
+              border-radius: 8px;
+              box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+              padding: 20px;
+              margin-bottom: 20px;
+            }
+
+            h2 {
+              color: #005296;
+              border-bottom: 2px solid #e0e0e0;
+              padding-bottom: 10px;
+            }
+
+            p {
+              color: #666;
+            }
+
+            .form-group {
+              margin-bottom: 15px;
+            }
+
+            input[type="text"],
+            input[type="date"],
+            select {
+              width: 100%;
+              padding: 10px;
+              border: 1px solid #ccc;
+              border-radius: 4px;
+            }
+
+
+            .bp {
+              background-color: #ff5722;
+              color: white;
+              padding: 10px 15px;
+              border: none;
+              border-radius: 4px;
+              cursor: pointer;
+              margin-right: 10px;
+            }
+
+
+
+
+            /* Additional styles for layout */
+            .flex-container {
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+            }
+
+            .flex-container .btn-container {
+              text-align: right;
+            }
+          </style>
+
+
+            <div class="container">
+              <h2>Add Patient Information</h2>
+              <p>Description text here...</p>
+              <div class="form-group">
+                <input type="text" placeholder="Payment Number" required>
+              </div>
+              <div class="form-group">
+                <input type="text" placeholder="Patient Name" required>
+              </div>
+              <div class="form-group">
+                <input type="text" placeholder="Doctor Name" required>
+              </div>
+            </div>
+
+
+            <div class="container">
+              <h2>Add Payment Information</h2>
+              <p>Description text here...</p>
+              <div class="form-group">
+                <input type="date" placeholder="Payment Date" required>
+              </div>
+              <div class="form-group">
+                <input type="text" placeholder="Total Amount" required>
+              </div>
+              <div class="form-group">
+                <input type="text" placeholder="Discount" required>
+              </div>
+              <div class="form-group">
+                <select required>
+                  <option value="">-- Payment Method --</option>
+                  <option value="credit_card">Credit Card</option>
+                  <option value="paypal">PayPal</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <select required>
+                  <option value="">-- Payment Status --</option>
+                  <option value="completed">Completed</option>
+                  <option value="pending">Pending</option>
+                </select>
+              </div>
+              <div class="flex-container">
+                <div class="btn-container">
+                  <button class="bp" type="submit">Submit</button>
+                  <button class="bp" type="button">Cancel</button>
+                </div>
+              </div>
+            </div>
+
+
+
+
+        </div>
+      </section>
+
+      <!--------Patient register --------->
+
+      <section id="Register" class="dashboard-section">
+        <div class="col-lg-11 ml-sm-auto col-lg-10 px-md-5 py-4">
+          <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item">Book New Appoinment here</li>
+            </ol>
+          </nav>
+          <h2>Add Patient Information</h2>
+          <form class="bg-se" id="userform">
+            <div class="bg-light shadow bg-white rounded row  my-3 p-3 ">
+              
+                <label>Patient Name:<br>
+                  <input type="text" id="name" placeholder="M.D.Banda" required ></label><br><br>
+
+                <label>Guardian Name:<br>
+                  <input type="text" id="Gname" placeholder="M.D.Banda" required></label><br><br>
+
+                <label>National ID:<br>
+                  <input type="text" id="Nic" placeholder="210XXXXXXX" required></label><br><br>
+
+                <label>Age:<br>
+                  <input type="number" id="age" required></label><br><br>
+
+                <label>Date:<br>
+                  <input type="date" id="date" required></label><br><br>
+
+                <label>Contact No [Guardian]:<br>
+                  <input type="text" id="CNo" placeholder="076-XXXXXX" required></label><br><br>
+
+                <label>Patient ID:<br>
+                  <input type="number" id="pid" required></label><br><br>
+
+                <label>Doctor:<br>
+                  <select id="Doc" required>
+                    <option value="Dr.Perera">Dr.Perera</option>
+                    <option value="Dr.Bullet">Dr.Bullet</option>
+                    <option value="Dr.John">Dr.John</option>
+                    <option value="Dr.Muller">Dr.Muller</option>
+                  </select></label><br><br>
+
+                <label>Booking Hours:<br>
+                  <input type="time" id="Book" required></label><br><br>
+
+                <label>Email:<br>
+                  <input type="email" id="email" placeholder="example@email.com" required></label><br><br>
+
+                <label>Payment Method:<br>
+                  <select id="payment" required>
+                    <option value="">-- Payment Method --</option>
+                    <option value="Credit Card">Credit Card</option>
+                    <option value="PayPal">PayPal</option>
+                  </select></label>
+                  <br><br>
+
+                
+              
+            </div>
+            <button class="shadow  rounded" type="submit" style="width: 100%;">Submit</button>
+            <style>
+              input{
+                width: 100%;
+              }
+            </style>
+          </form>
+          <div style="padding-top: 20px; padding-left: 250px;">
+            <img src="Photos & icons/Logo.png">
+          </div>
+
+
+
+          <script>
+            document.getElementById('userform').addEventListener('submit', function (event) {
+              event.preventDefault(); // Prevent page reload
+
+              // Get input values
+              const name = document.getElementById('name').value;
+              const Gname = document.getElementById('Gname').value;
+              const Nic = document.getElementById('Nic').value;
+              const age = document.getElementById('age').value;
+              const contact = document.getElementById('CNo').value;
+              const PID = document.getElementById('pid').value;
+              const Bh = document.getElementById('Book').value;
+              const email = document.getElementById('email').value;
+
+              const table = document.getElementById('dataTable').getElementsByTagName('tbody')[0];
+              const newRow = table.insertRow();
+
+              newRow.innerHTML = `
+      <th>${name}</th>
+      <th>${Gname}</th>
+      <td>${Nic}</td>
+      <td>${age}</td>
+      <td>${contact}</td>
+      <td>${Bh}</td>
+      <td>${PID}</td>
+      <td>${email}</td>
+      <td>
+        <button onclick="editRow(this)">Edit</button>
+        <button style="background-color: red;" onclick="deleteRow(this)">Delete</button>
+      </td>
+    `;
+
+              document.getElementById('userform').reset();
+            });
+
+            function deleteRow(button) {
+              const row = button.parentElement.parentElement;
+              row.remove();
+            }
+
+            function editRow(button) {
+              const row = button.parentElement.parentElement;
+              const cells = row.querySelectorAll('td');
+
+              const newName = prompt("Edit Name:", cells[0].textContent);
+              const newNic = prompt("Edit NIC:", cells[1].textContent);
+              const newAge = prompt("Edit Age:", cells[2].textContent);
+
+              if (newName !== null && newNic !== null && newAge !== null) {
+                cells[0].textContent = newName;
+                cells[1].textContent = newNic;
+                cells[2].textContent = newAge;
+              }
+            }
+          </script>
+
+
+          <style>
+            .bg {
+              background: url(/Photos\ &\ icons/doctor.jpg) no-repeat;
+              background-size: cover;
+              background-position: fixed;
+              background-blend-mode: lighten;
+              backdrop-filter: blur(50);
+            }
+
+            .lbl {
+              font-size: 20px;
+            }
+
+            #button {
+              padding: 10px 50px;
+              border-radius: 5px;
+              border-width: 3px;
+            }
+
+            #button:hover {
+              background-color: #0d6efd;
+            }
+          </style>
+      </section>
+
+      <!-------Appoinment list------->
+
+
+      <section id="Appoinmentlist" class="dashboard-section">
+        <div class="col-md-12 ml-sm-auto col-lg-11 px-md-5 py-4">
+          <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item"><a href="Dash.html">Dash</a></li>
+            </ol>
+          </nav>
+          <table class="table" id="dataTable">
+            <thead>
+              <tr>
+                <th scope="row">Patient Name</th>
+                <th>Guardian</th>
+                <th>NIC</th>
+                <th>Age</th>
+                <th>Contact No</th>
+                <th>Booking Hours</th>
+                <th>Patient Id</th>
+                <th>Email</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>Robert</th>
+                <th>knox</th>
+                <td>125784545v</td>
+                <td>12</td>
+                <td>075XXXXXX</td>
+                <td>12:45</td>
+                <td>1215</td>
+                <td>crak@gmail.com</td>
+                <td>
+                  <button onclick="editRow(this)">Edit</button>
+                  <button style="background-color: red;" onclick="deleteRow(this)">Delete</button>
+                </td>
+              </tr>
+              <tr>
+                <th>dhas</th>
+                <th>leo</th>
+                <td>214784545v</td>
+                <td>25</td>
+                <td>070245125</td>
+                <td>12:30</td>
+                <td>1217</td>
+                <td>crak@gmail.com</td>
+                <td>
+                  <button onclick="editRow(this)">Edit</button>
+                  <button style="background-color: red;" onclick="deleteRow(this)">Delete</button>
+                </td>
+              </tr>
+              <tr>
+                <th>bullet</th>
+                <th>paandi</th>
+                <td>12578654</td>
+                <td>42</td>
+                <td>0745784521</td>
+                <td>12:15</td>
+                <td>1216</td>
+                <td>vsjsbkk@gmail.com</td>
+                <td>
+                  <button onclick="editRow(this)">Edit</button>
+                  <button style="background-color: red;" onclick="deleteRow(this)">Delete</button>
+                </td>
+              </tr>
+              <tr>
+                <th>john</th>
+                <th>wik</th>
+                <td>452152151</td>
+                <td>45</td>
+                <td>076465464</td>
+                <td>12:00</td>
+                <td>1214</td>
+                <td>gshst@gmail.com</td>
+                <td>
+                  <button onclick="editRow(this)">Edit</button>
+                  <button style="background-color: red;" onclick="deleteRow(this)">Delete</button>
+                </td>
+              </tr>
+              <!-- Rows will be added here -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="Staffs" class="dashboard-section">
+        <div class="col-lg-9 ml-sm-auto col-lg-11 px-md-5 py-4">
+          <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item"><a>Our Doctors</a></li>
+            </ol>
+              <div class="row" >
+                    <div class="Dc">
+                        <style>
+                            .docbody {
+                                font-family: Arial, sans-serif;
+                                background-color: transparent;
+                                margin: 0;
+                                padding: 10px;
+                            }
+
+                            h1 {
+                                text-align: center;
+                            }
+
+                            .doccontainer {
+                                display: flex;
+                                justify-content: space-around;
+                                flex-wrap: wrap;
+                                gap: 5px;
+                            }
+
+                            .docdoctor-card {
+                                background-color: #d6efff;
+                                border-radius: 10px;
+                                padding: 20px;
+                                margin: 5px;
+                                text-align: center;
+                                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+                                width: 250px;
+                                justify-items: space-around;
+                            }
+
+                            .docdoctor-card img {
+                                border-radius: 50%;
+                                width: 100px;
+                                height: 100px;
+                                margin-bottom: 15px;
+                            }
+
+                            .docdoctor-card h2 {
+                                margin: 10px 0;
+                                color: #333;
+                            }
+
+                            .docdoctor-card p {
+                                color: #666;
+                            }
+
+                            .docdoctor-card .social-icons {
+                                margin: 10px 0;
+                            }
+
+                            .docsocial-icons a {
+                                margin: 0 5px;
+                                text-decoration: none;
+                                color: #007bff;
+                            }
+
+                            .view-profile {
+                                background-color: #007bff;
+                                color: white;
+                                padding: 8px 15px;
+                                border: none;
+                                border-radius: 5px;
+                                cursor: pointer;
+                                margin-top: 10px;
+                            }
+
+                            .view-profile:hover {
+                                background-color: #0056b3;
+                            }
+                        </style>
+                        <div class="docbody">
+                            <div class="doccontainer">
+                                <div class="docdoctor-card">
+                                    <img src="Photos & icons/doc4.jpg" alt="Dr. John">
+                                    <h2>Dr. John</h2>
+                                    <p>Dentist</p>
+                                    <div class="docsocial-icons">
+                                        <a class="bi-facebook" style="color: black"></a>
+                                        <a class="bi-twitter" style="color: black"></a>
+                                        <a class="bi-instagram" style="color: black"></a>
+                                    </div>
+                                    <p>795 Folsom Ave, Suite 600 San Francisco, CADGE 94107</p>
+                                    <button class="view-profile">View Profile</button>
+                                </div>
+
+                                <div class="docdoctor-card" style="background-color: #fdf3e6;">
+                                    <img src="Photos & icons/doc5.jpg" alt="Dr. Amelia">
+                                    <h2>Dr. Amelia</h2>
+                                    <p>Gynecologist</p>
+                                    <div class="docsocial-icons">
+                                        <a class="bi-facebook" style="color: black"></a>
+                                        <a class="bi-twitter" style="color: black"></a>
+                                        <a class="bi-instagram" style="color: black"></a>
+                                    </div>
+                                    <p>795 Folsom Ave, Suite 600 San Francisco, CADGE 94107</p>
+                                    <button class="view-profile">View Profile</button>
+                                </div>
+
+                                <div class="docdoctor-card">
+                                    <img src="Photos & icons/doc7.png" alt="Dr. Jack" style="background-color:white;">
+                                    <h2>Dr. Jack</h2>
+                                    <p>Dentist</p>
+                                    <div class="docsocial-icons">
+                                        <a class="bi-facebook" style="color: black"></a>
+                                        <a class="bi-twitter" style="color: black"></a>
+                                        <a class="bi-instagram" style="color: black"></a>
+                                    </div>
+                                    <p>795 Folsom Ave, Suite 600 San Francisco, CADGE 94107</p>
+                                    <button class="view-profile">View Profile</button>
+                                </div>
+
+                                <div class="docdoctor-card" style="background-color: #e7f4f9;">
+                                    <img src="Photos & icons/doc6.jpg" alt="Dr. Jessica">
+                                    <h2>Dr. Jessica</h2>
+                                    <p>Nursing</p>
+                                    <div class="docsocial-icons">
+                                        <a class="bi-facebook" style="color: black"></a>
+                                        <a class="bi-twitter" style="color: black"></a>
+                                        <a class="bi-instagram" style="color: black"></a>
+                                    </div>
+                                    <p>795 Folsom Ave, Suite 600 San Francisco, CADGE 94107</p>
+                                    <button class="view-profile">View Profile</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="docbody">
+                            <div class="doccontainer">
+                                <div class="docdoctor-card">
+                                    <img src="Photos & icons/doc4.jpg" alt="Dr. John">
+                                    <h2>Dr. John</h2>
+                                    <p>Dentist</p>
+                                    <div class="docsocial-icons">
+                                        <a class="bi-facebook" style="color: black"></a>
+                                        <a class="bi-twitter" style="color: black"></a>
+                                        <a class="bi-instagram" style="color: black"></a>
+                                    </div>
+                                    <p>795 Folsom Ave, Suite 600 San Francisco, CADGE 94107</p>
+                                    <button class="view-profile">View Profile</button>
+                                </div>
+
+                                <div class="docdoctor-card" style="background-color: #fdf3e6;">
+                                    <img src="Photos & icons/doc5.jpg" alt="Dr. Amelia">
+                                    <h2>Dr. Amelia</h2>
+                                    <p>Gynecologist</p>
+                                    <div class="docsocial-icons">
+                                        <a class="bi-facebook" style="color: black"></a>
+                                        <a class="bi-twitter" style="color: black"></a>
+                                        <a class="bi-instagram" style="color: black"></a>
+                                    </div>
+                                    <p>795 Folsom Ave, Suite 600 San Francisco, CADGE 94107</p>
+                                    <button class="view-profile">View Profile</button>
+                                </div>
+
+                                <div class="docdoctor-card">
+                                    <img src="Photos & icons/doc7.png" alt="Dr. Jack" style="background-color:white;">
+                                    <h2>Dr. Jack</h2>
+                                    <p>Dentist</p>
+                                    <div class="docsocial-icons">
+                                        <a class="bi-facebook" style="color: black"></a>
+                                        <a class="bi-twitter" style="color: black"></a>
+                                        <a class="bi-instagram" style="color: black"></a>
+                                    </div>
+                                    <p>795 Folsom Ave, Suite 600 San Francisco, CADGE 94107</p>
+                                    <button class="view-profile">View Profile</button>
+                                </div>
+
+                                <div class="docdoctor-card" style="background-color: #e7f4f9;">
+                                    <img src="Photos & icons/doc6.jpg" alt="Dr. Jessica">
+                                    <h2>Dr. Jessica</h2>
+                                    <p>Nursing</p>
+                                    <div class="docsocial-icons">
+                                        <a class="bi-facebook" style="color: black"></a>
+                                        <a class="bi-twitter" style="color: black"></a>
+                                        <a class="bi-instagram" style="color: black"></a>
+                                    </div>
+                                    <p>795 Folsom Ave, Suite 600 San Francisco, CADGE 94107</p>
+                                    <button class="view-profile">View Profile</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                  </div>
+          </nav>
+        </div>
+      </section>
+
+      <section id="Patient" class="dashboard-section">
+
+      </section>
+
+
+      <section id="Management" class="dashboard-section">
+        <div class="col-lg-11 ml-sm-auto col-lg-10 px-md-5 py-4">
+          <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item"><a>New Accounts</a></li>
+            </ol>
+          </nav>
+          <div class="container">
+            <header>
+              <h1>New Doctor Membership</h1>
+              <p>Welcome to Healthcare</p>
+            </header>
+
+            <section class="form-section ">
+              <h2>Basic Information</h2>
+              <form>
+                
+                  <input type="text" placeholder="First Name" required><br>
+                  <input type="text" placeholder="Last Name" required>
+               
+                
+                  <input type="date" placeholder="Date of Birth" required>
+                  <select required >
+                    <option value="" disabled selected>- Gender -</option>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                    <option value="other">Other</option>
+                  </select>
+                
+                  <input type="email" placeholder="Enter Your Email" required  style="width: 100%;">
+                  <input type="tel" placeholder="Phone" required style="width: 100%;">
+                
+                  <input type="text" placeholder="Speciality" required>
+                  <input type="url" placeholder="Website URL" style="width: 100%;">
+               
+                <div class="upload-section" a href="#">
+                  <p>Drop files here or click to upload.</p>
+                  <small>(This is just a demo dropzone. Selected files are not actually uploaded.)</small>
+                </div>
+                <div class="button-container">
+                  
+                  <button type="button" class="cancel-btn">Cancel</button>
+                </div>
+              </form>
+            </section>
+          </div>
+
+          <div class="container">
+
+            <div class="form-section">
+              <h2>Doctor's Account Information</h2>
+              <p>Give a proper Username and Strong password.</p>
+              <form>
+                <input type="text" placeholder="User Name" required>
+                <input type="password" placeholder="Password" required style="width: 100%;">
+                <input type="password" placeholder="Confirm Password" required style="width: 100%;">
+                <div class="button-container">
+                  
+                  <button type="button" class="cancel-btn">Cancel</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="form-section">
+              <h2>Doctor Social Media Info</h2>
+              <p>Description text here...</p>
+              <form>
+                <input type="text" placeholder="Facebook">
+                <input type="text" placeholder="Twitter">
+                <input type="text" placeholder="LinkedIn">
+                <input type="text" placeholder="Behance">
+                <div class="button-container">
+                  
+                  <button type="button" class="cancel-btn">Cancel</button>
+                </div>
+              </form>
+            </div>
+          </div>
+          <button type="submit" style="width: 150px;">Submit</button>
+
+
+
+        </div>
+    </div>
+
+    <style>
+      .dashboard-section {
+        display: none;
+      }
+
+      .dashboard-section.active {
+        display: block;
+      }
+
+      .nav-link.active {
+        background-color: #e9ecef;
+        font-weight: bold;
+      }
+    </style>
+
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"
+      integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo"
+      crossorigin="anonymous"></script>
+
+    <!---this for a button that button is located in the top right corner of tghe dash board if you click the button it will display the xtra feature under that-->
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/5.0.0-alpha1/js/bootstrap.min.js"
+      integrity="sha384-oesi62hOLfzrys4LxRF63OJCXdXDipiYWBnvTl9Y9/TRlw5xlKIEHpNyvvDShgf/"
+      crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/chartist.js/latest/chartist.min.js"></script>
+
+    <!-- Github buttons -->
+    <!-----this undisplayed part is for a chart so we can make a chart using this script  for this script part in the top session i closed a pera that is the part for this-->
+    <!-----<script async defer src="https://buttons.github.io/buttons.js"></script>
+  <script>
+    new Chartist.Line('#traffic-chart', {
+      labels: ['January', 'Februrary', 'March', 'April', 'May', 'June'],
+      series: [
+        [23000, 25000, 19000, 34000, 56000, 64000]
+      ]
+    }, {
+      low: 0,
+      showArea: true
+    });
+  </script>---->
+
+    <script>
+      function showSection(sectionId) {
+
+        const sections = document.querySelectorAll('.dashboard-section');
+        sections.forEach(section => section.classList.remove('active'));
+
+
+        const target = document.getElementById(sectionId);
+        if (target) {
+          target.classList.add('active');
+        }
+
+
+        const sidebarLinks = document.querySelectorAll('#sidebar .nav-link');
+        sidebarLinks.forEach(link => link.classList.remove('active'));
+
+           const targetLink = [...document.querySelectorAll('#sidebar .nav-link')]
+      .find(link => link.getAttribute('onclick')?.includes(sectionId));
+    if (targetLink) {
+      targetLink.classList.add('active');
+    }
+  }
+
+      //   sidebarLinks.forEach(link => {
+      //     if (link.innerText.toLowerCase().includes(sectionId.toLowerCase())) {
+      //       link.classList.add('active');
+      //     }
+      //   });
+      // }
+    </script>
+
+    <!-------------script for get the details from the ap.html-------------->
+    <script>
+
+
+      function renderAppointments() {
+        const appointments = JSON.parse(localStorage.getItem('appointments')) || [];
+        const section = document.getElementById('Patient');
+
+        if (appointments.length === 0) {
+          section.innerHTML = '<p class="notfound">No appointments found.</p>';
+          return;
+        }
+
+        let rows = appointments.map((data, index) => `
+                <tr>
+                    <td>${data.name}</td>
+                    <td>${data.guardian}</td>
+                    <td>${data.nic}</td>
+                    <td>${data.contact}</td>
+                    <td>${data.time}</td>
+                    <td>${data.doctor}</td>
+                    <td>${data.payment}</td>
+                    <td class="action-btns">
+                      <button onclick="alert('Viewing details for ${data.name}')">Conform</button>
+                    <td>${data.date}</td>
+                    <td class="action-btns">
+                        <button onclick="alert('Viewing details for ${data.name}')">View</button>
+                        <button  onclick="clearAppointment(${index});alert('Appoinment has being cancled')">Cancle</button>
+                    </td>
+                </tr>
+            `).join('');
+
+        section.innerHTML = `
+                <h2 class="table-title">Appointment Entries</h2>
+                <table class="styled-table">
+                    <thead>
+                        <tr>
+                            <th>Patient Name</th>
+                            <th>Guardian</th>
+                            <th>NIC</th>
+                            <th>Contact</th>
+                            <th>Time</th>
+                            <th>Doctor</th>
+                            <th>Payment</th>
+                            <th>Card</th>
+                            <th>Date</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${rows}
+                    </tbody>
+                </table>
+            `;
+      }
+
+
+      function clearAppointment(index) {
+        let appointments = JSON.parse(localStorage.getItem('appointments')) || [];
+        appointments.splice(index, 1);
+        localStorage.setItem('appointments', JSON.stringify(appointments));
+        renderAppointments();
+      }
+
+
+      window.onload = function () {
+        renderAppointments();
+      };
+
+    </script>
+
+    <!---------Appointment table css style --------->
+    <style>
+      body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        padding: 20px;
+        background: #f4f7f9;
+        color: #333;
+      }
+
+      .notfound {
+        text-align: center;
+        margin-top: 1rem;
+        font-size: 22px;
+      }
+
+      .table-title {
+        font-size: 24px;
+        padding-left: 150px;
+        margin-bottom: 15px;
+        color: #333;
+      }
+
+      .styled-table {
+        position: absolute;
+        width: 83%;
+        left: 17%;
+        border-collapse: collapse;
+        font-family: 'Segoe UI', sans-serif;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        margin: 0 auto;
+      }
+
+      .styled-table thead {
+        background-color: #f2f2f2;
+      }
+
+      .styled-table th,
+      .styled-table td {
+        padding: 12px 15px;
+        text-align: left;
+        border-bottom: 1px solid #ddd;
+      }
+
+      .styled-table tbody tr:hover {
+        background-color: #f9f9f9;
+      }
+
+      .action-btns {
+        display: flex;
+        gap: 10px;
+      }
+
+      .view-btn {
+        background-color: #007bff;
+        color: white;
+        border: none;
+        padding: 6px 12px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 14px;
+      }
+
+      .view-btn:hover {
+        background-color: #0056b3;
+      }
+
+      .clear-btn {
+        background-color: #007bff;
+        color: white;
+        border: none;
+        padding: 6px 12px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 14px;
+      }
+
+      .clear-btn:hover {
+        background-color: #0056b3;
+      }
+
+
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+  <script src="modern.js"></script>
+</body>
+
+</html>

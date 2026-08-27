@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Book or check a hospital appointment.">
+    <title>Book Appointment</title>
+    <link rel="stylesheet" href="bootstrp.css">
+    <link rel="stylesheet" href="ap.css">
+    <link rel="stylesheet" href="modern.css">
+</head>
+<body class="site-page appointment-page body-bg">
+    <nav class="navbar navbar-expand-lg fixed-top p-0 site-navbar" data-nav-target="navbarNav" aria-label="Main navigation">
+        <div class="container-fluid">
+            <a href="Index.html" class="navbar-brand" aria-label="Hospital home">
+                <img src="Photos & icons/Logo.png" alt="Hospital logo" height="70">
+            </a>
+
+            <button class="navbar-toggler" type="button" aria-controls="navbarNav" aria-expanded="false" aria-label="Open navigation menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="Index.html#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Index.html#about">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Index.html#service">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Index.html#contact">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <a class="site-login-btn text-decoration-none" href="Login.html">Login</a>
+        </div>
+    </nav>
+
+    <main class="appointment-main">
+        <div id="container" class="appointment-shell" aria-live="polite">
+            <section class="form-container sign-up" aria-labelledby="checkAppointmentTitle">
+                <form id="checkAppointmentForm" novalidate>
+                    <h1 id="checkAppointmentTitle" class="form-title">Check Appointment</h1>
+                    <p class="form-subtitle">Enter your patient details to view your existing appointment.</p>
+
+                    <div class="field-group">
+                        <label for="patientName">Patient Name</label>
+                        <input type="text" id="patientName" name="patientName" placeholder="Enter patient name" autocomplete="name" required>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="patientId">Patient ID</label>
+                        <input type="text" id="patientId" name="patientId" placeholder="Enter patient ID" autocomplete="off" required>
+                    </div>
+
+                    <div class="form-actions">
+                        <button class="primary-btn" type="submit">Check Appointment</button>
+                        <button class="secondary-btn" type="button" id="backToBooking">Book New Appointment</button>
+                    </div>
+
+                    <p id="checkMessage" class="appointment-message" role="alert" aria-live="polite"></p>
+                </form>
+            </section>
+
+            <section class="form-container sign-in" aria-labelledby="appointmentTitle">
+                <form id="appointmentForm" novalidate>
+                    <h1 id="appointmentTitle" class="form-title">Book Appointment</h1>
+                    <p class="form-subtitle">Complete your details and select your preferred appointment time.</p>
+
+                    <div class="form-grid">
+                        <div class="field-group">
+                            <label for="name">Full Name</label>
+                            <input class="Input" type="text" id="name" name="name" placeholder="Full name" autocomplete="name" required>
+                        </div>
+                        <div class="field-group">
+                            <label for="Gname">Guardian Name</label>
+                            <input class="Input" type="text" id="Gname" name="guardian" placeholder="Guardian name" autocomplete="name" required>
+                        </div>
+                        <div class="field-group">
+                            <label for="NICno">NIC</label>
+                            <input class="Input" type="text" id="NICno" name="nic" placeholder="NIC number" autocomplete="off" required>
+                        </div>
+                        <div class="field-group">
+                            <label for="Contac">Contact Number</label>
+                            <input class="Input" type="tel" id="Contac" name="contact" placeholder="Contact number" autocomplete="tel" inputmode="tel" required>
+                        </div>
+                        <div class="field-group">
+                            <label for="date">Appointment Date</label>
+                            <input class="Input" type="date" id="date" name="date" required>
+                        </div>
+                        <div class="field-group">
+                            <label for="time">Appointment Time</label>
+                            <input class="Input" type="time" id="time" name="time" required>
+                        </div>
+                        <div class="field-group">
+                            <label for="doctor">Doctor</label>
+                            <select class="Input" id="doctor" name="doctor" required>
+                                <option value="" selected disabled>Select doctor</option>
+                                <option value="Dr.Perera">Dr. Perera</option>
+                                <option value="Dr.Bullet">Dr. Bullet</option>
+                                <option value="Dr.John">Dr. John</option>
+                                <option value="Dr.Muller">Dr. Muller</option>
+                            </select>
+                        </div>
+                        <div class="field-group">
+                            <label for="payment">Payment Method</label>
+                            <select class="Input" id="payment" name="payment" required>
+                                <option value="" selected disabled>Select payment method</option>
+                                <option value="Advance Payment">Advance Payment</option>
+                                <option value="Full Payment">Full Payment</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div id="paymentFields" class="is-hidden" aria-hidden="true">
+                        <div class="form-grid">
+                            <div class="field-group">
+                                <label for="cardNumber">Card Number</label>
+                                <input class="Input" type="text" id="cardNumber" name="cardNumber" placeholder="Card number" inputmode="numeric" autocomplete="cc-number">
+                            </div>
+                            <div class="field-group">
+                                <label for="cardExpiry">Card Expiry</label>
+                                <input class="Input" type="month" id="cardExpiry" name="cardExpiry" autocomplete="cc-exp">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button class="primary-btn" type="submit">Confirm Appointment</button>
+                        <button class="secondary-btn" type="reset">Clear</button>
+                    </div>
+                    <p id="appointmentMessage" role="status" aria-live="polite"></p>
+                </form>
+            </section>
+
+            <aside class="toggle-container" aria-label="Appointment options">
+                <div class="toggle">
+                    <div class="toggle-panel toggle-left">
+                        <h2>Dear Patient</h2>
+                        <p>Ready to schedule your visit? Return to the appointment form and enter your details.</p>
+                        <button class="toggle-btn" type="button" id="login">Book Appointment</button>
+                    </div>
+                    <div class="toggle-panel toggle-right">
+                        <h2>Dear Patient</h2>
+                        <p>If you have already booked an appointment, you can check your appointment details here.</p>
+                        <button class="toggle-btn" type="button" id="register">Check Appointment</button>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <div id="popup" class="appointment-popup" role="dialog" aria-modal="true" aria-labelledby="popupTitle">
+        <div class="popup-content">
+            <h2 id="popupTitle" class="popup-title">Appointment Details</h2>
+            <div class="detail-row"><span class="detail-label">Reference No</span><span class="detail-value">004512451</span></div>
+            <div class="detail-row"><span class="detail-label">Name</span><span class="detail-value">Tom</span></div>
+            <div class="detail-row"><span class="detail-label">Guardian</span><span class="detail-value">Kruse</span></div>
+            <div class="detail-row"><span class="detail-label">Contact No</span><span class="detail-value">012365498</span></div>
+            <div class="detail-row"><span class="detail-label">Patient ID</span><span class="detail-value">0001</span></div>
+            <div class="detail-row"><span class="detail-label">Doctor</span><span class="detail-value">Dr. John (Orthopaedic Surgeon)</span></div>
+            <div class="detail-row"><span class="detail-label">Room No</span><span class="detail-value">1</span></div>
+            <div class="detail-row"><span class="detail-label">Date</span><span class="detail-value">12 June 2025</span></div>
+            <div class="detail-row"><span class="detail-label">Booking Time</span><span class="detail-value">16:00</span></div>
+            <div class="detail-row"><span class="detail-label">Payment</span><span class="detail-value">Advance Paid</span></div>
+
+            <div class="popup-actions">
+                <button class="btn-change" type="button" onclick="ChangeAppointment()">Change Appointment</button>
+                <button class="btn-cancel" type="button" onclick="cancelAppointment()">Cancel Appointment</button>
+                <button class="btn-close" type="button" onclick="closePopup()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="modern.js"></script>
+    <script src="aplog.js"></script>
+</body>
+</html>

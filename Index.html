@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospitalty</title>
+    <link rel="stylesheet" href="dashstyle.css">
+    <link rel="stylesheet" type="text/css" href="about.css">
+    <link rel="stylesheet" type="text/css" href="footercss.css">
+    <link rel="stylesheet" href="bootstrp.css">
+    <link rel="stylesheet" type="text/css"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+    <link rel="stylesheet" href="modern.css">
+</head>
+
+<body class="site-page">
+    <main class="All">
+        <nav class="navbar navbar-expand-lg fixed-top site-navbar" data-nav-target="navbarNav">
+            <div class="container-fluid">
+                <a href="Index.html" class="navbar-brand col-lg-8"><img src="Photos & icons/Logo.png" height="70px"></a>
+
+                <button class="navbar-toggler" type="button" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse " id="navbarNav">
+                    <!-----In this class there are lot of names those a costemized by the bootstrap if you saw that name they assigned some css style ---->
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#about">About Us</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#Doctors">Doctors</a></li>
+                        <li class="nav-item"><a class="nav-link" href="Index.html#contact">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <button type="button" class="site-login-btn" onclick="loginRedirect()">Login</button>
+                    <!---In this button i used onclick event under that script window.location.href="html file name " if we click login it will open the file thate we mention in the href location-->
+                    <script>
+                        function loginRedirect() {
+                                        window.location.href = "login.html";
+                        }; 
+                    </script>
+                </div>
+            </div>
+
+        </nav>
+        <section id="home" class="section  text-black text-bold">
+            <div class="wall mt-5 col-lg-12">
+                <div class="right mt-12 pt-5 text-bold text-center">
+                    <h1 class="fd">Welcome to Health Care</h1>
+                    <div>
+                        <button type="button" class="btn bg-primary btn-link:hover" onclick="Appointment()"
+                            id="btnap">Appointment</button>
+                        <script>
+                            function Appointment() {
+                                                window.location.href = "ap.html";
+                            }; 
+                        </script>
+                    </div><br>
+                </div>
+                <div class="row" id="service">
+                    <div class="col-12 mb-4 mb-lg-0 col-lg-3">
+                        <!---in this class names one is mb(margin bottom) lg(large screen end) 0 means value os the spacing -->
+                        <a link href="#" class="a">
+                            <div class="card">
+                                <h5 class="card-header text-center text-bold">EMERGENCY</h5>
+                        </a>
+                        <h5 class="card-title text-center">Dr.Rocket (MBBS)</h5>
+                        <div class="card-body bg-light position-flex">
+                            <p class="card-text text-center" style="font-size: 20px;"> Contact :<br>
+                                072XXXXXXX<br></p>
+                            <div class="Icons">
+                                <img src="Photos & icons/ambulance.svg" height="65px" width="65px">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 mb-4 mb-lg-0 col-lg-3">
+                    <a link href="#" class="a">
+                        <div class="card">
+                            <h5 class="card-header text-center text-bold">PSYCHIATRIST</h5>
+                    </a>
+                    <h5 class="card-title text-center">Dr.JOHN (MD)</h5>
+                    <div class="card-body bg-light position-flex">
+                        <p class="card-text text-center" style="font-size: 20px;"> Booking Hours :<br>
+                            8.30 a.m - 12.30pm<br></p>
+                        <div class="Icons">
+                            <img src="Photos & icons/brain-alt.svg" height="65px" width="65px">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-md-6 mb-4 mb-lg-0 col-lg-3">
+                <a link href="#" class="a">
+                    <div class="card">
+                        <h5 class="card-header text-center text-bold">COUNCELING</h5>
+                </a>
+                <h5 class="card-title text-center">Dr.PERERA (MBBS,PHD)</h5>
+                <div class="card-body bg-light position-flex">
+                    <p class="card-text text-center" style="font-size: 20px;"> Booking Hours :<br>
+                        9.30 a.m - 12.00pm<br></p>
+                    <div class="Icons">
+                        <img src="Photos & icons/icu.svg" height="65px" width="65px">
+                    </div>
+                </div>
+            </div>
+            </div>
+            <div class="col-12 col-md-6 mb-4 mb-lg-0 col-lg-3">
+                <a link href="#" class="a">
+                    <div class="card">
+                        <h5 class="card-header text-center text-bold">MEDICAL CONSULTING</h5>
+                </a>
+                <h5 class="card-title text-center">Dr.Bullet (MA,MBBS)</h5>
+                <div class="card-body bg-light position-flex">
+                    <p class="card-text text-center" style="font-size: 20px;"> Booking Hours :<br>
+                        8.30 a.m - 12.30pm<br></p>
+                    <div class="Icons">
+                        <img src="Photos & icons/medical-sign-alt.svg" height="65px" width="65px">
+                    </div>
+                </div>
+            </div>
+            </div>
+            <style>
+                .card-body {
+                    display: flex;
+                    justify-content: space-around;
+                }
+
+                .Icons {
+                    display: inline-flex;
+                }
+            </style>
+            </div>
+            </div>
+
+        </section>
+
+        <section id="about" class="section">
+            <div class="container text-center">
+                <div class="row align-items-center">
+                    <div class="col-md-12 position-flex">
+                        <h1 style="font-size: 80px;">About Us</h1>
+                    </div>
+                </div>
+                <h1 class="fd">Your Care, Our Priority.</h1><br>
+
+                <div class="container">
+                    <p class="p"> Our hospital is dedicated to providing high-quality healthcare services with a focus
+                        on patient care, safety, and comfort. With a team of experienced doctors, nurses, and medical
+                        staff, we offer a wide range of medical treatments and advanced facilities to meet the needs of
+                        our community. We are committed to delivering compassionate care and ensuring every patient
+                        receives the attention they deserve. </p>
+                    <br>
+                    <div class="slide1">
+                        <div class="text">
+                            <h3 class="h3"> Our Basic Infrastructure </h3>
+                            <li> Reception & Waiting Area</li>
+                            <li> Consulting Rooms (Doctors' Rooms)</li>
+                            <li> Basic Wards (Male & Female)</li>
+                            <li> Washrooms (Patients & Saaff)</li>
+                            <li> Storage Room for Medical Supplies</li><br>
+                            <h3 class="h3"> Our Medical Facilities </h3>
+                            <li> Minor Operation</li>
+                            <li> First Aid and Emergency Care Room</li>
+                            <li> Dispensary</li>
+                            <li> Basic Laboratory (Blood/Urine Taste)</li>
+                            <li> Diagnostic Tools (BP monitor, ECG, X-ray)</li>
+                        </div>
+                        <div class="image">
+                            <img src="Photos & icons/grview-82699-1.jpg" class="img2">
+                        </div>
+                    </div><br><br><br>
+
+                    <div class="slide2">
+                        <div class="image1">
+                            <img src="Photos & icons/pic.jpg" class="img" class="img2">
+                        </div>
+                        <div class="text1">
+                            <h3 class="h3"> Our Medical Staff </h3>
+                            <li> General Physician</li>
+                            <li> Nurses</li>
+                            <li> Pharmacist</li>
+                            <li> Lab Trchnician</li>
+                            <li> Receptionist</li>
+                            <li> Maintenance Workers</li><br>
+                            <h3 class="h3"> Our Support Services </h3>
+                            <li> Power Backup</li>
+                            <li> Clean Drinking Water</li>
+                            <li> Safety Equipment</li>
+                            <li> Wheelchairs & Stretchers</li>
+                            <li> First Aid Kits</li>
+                            <li> Oxygen Cylinders</li>
+                        </div>
+
+                    </div><br>
+
+        </section>
+
+        <section id="Doctors" class="section  text-white">
+            <div class="container text-center">
+                <h1 style="font-size: 80px;">Our Doctors</h1>
+                <div class="row" >
+                    <div class="Dc">
+                        <style>
+                            .docbody {
+                                font-family: Arial, sans-serif;
+                                background-color: transparent;
+                                margin: 0;
+                                padding: 10px;
+                            }
+
+                            h1 {
+                                text-align: center;
+                            }
+
+                            .doccontainer {
+                                display: flex;
+                                justify-content: space-around;
+                                flex-wrap: wrap;
+                                gap: 25px;
+                            }
+
+                            .docdoctor-card {
+                                background-color: #d6efff;
+                                border-radius: 10px;
+                                padding: 20px;
+                                margin: 5px;
+                                text-align: center;
+                                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+                                width: 250px;
+                                justify-items: space-around;
+                            }
+
+                            .docdoctor-card img {
+                                border-radius: 50%;
+                                width: 100px;
+                                height: 100px;
+                                margin-bottom: 15px;
+                            }
+
+                            .docdoctor-card h2 {
+                                margin: 10px 0;
+                                color: #333;
+                            }
+
+                            .docdoctor-card p {
+                                color: #666;
+                            }
+
+                            .docdoctor-card .social-icons {
+                                margin: 10px 0;
+                            }
+
+                            .docsocial-icons a {
+                                margin: 0 5px;
+                                text-decoration: none;
+                                color: #007bff;
+                            }
+
+                            .view-profile {
+                                background-color: #007bff;
+                                color: white;
+                                padding: 8px 15px;
+                                border: none;
+                                border-radius: 5px;
+                                cursor: pointer;
+                                margin-top: 10px;
+                            }
+
+                            .view-profile:hover {
+                                background-color: #0056b3;
+                            }
+                        </style>
+                        <div class="docbody">
+                            <div class="doccontainer">
+                                <div class="docdoctor-card">
+                                    <img src="Photos & icons/doc4.jpg" alt="Dr. John">
+                                    <h2>Dr. John</h2>
+                                    <p>Dentist</p>
+                                    <div class="docsocial-icons">
+                                        <a class="bi-facebook" style="color: black"></a>
+                                        <a class="bi-twitter" style="color: black"></a>
+                                        <a class="bi-instagram" style="color: black"></a>
+                                    </div>
+                                    <p>795 Folsom Ave, Suite 600 San Francisco, CADGE 94107</p>
+                                    <button class="view-profile">View Profile</button>
+                                </div>
+
+                                <div class="docdoctor-card" style="background-color: #fdf3e6;">
+                                    <img src="Photos & icons/doc5.jpg" alt="Dr. Amelia">
+                                    <h2>Dr. Amelia</h2>
+                                    <p>Gynecologist</p>
+                                    <div class="docsocial-icons">
+                                        <a class="bi-facebook" style="color: black"></a>
+                                        <a class="bi-twitter" style="color: black"></a>
+                                        <a class="bi-instagram" style="color: black"></a>
+                                    </div>
+                                    <p>795 Folsom Ave, Suite 600 San Francisco, CADGE 94107</p>
+                                    <button class="view-profile">View Profile</button>
+                                </div>
+
+                                <div class="docdoctor-card">
+                                    <img src="Photos & icons/doc7.png" alt="Dr. Jack" style="background-color:white;">
+                                    <h2>Dr. Jack</h2>
+                                    <p>Dentist</p>
+                                    <div class="docsocial-icons">
+                                        <a class="bi-facebook" style="color: black"></a>
+                                        <a class="bi-twitter" style="color: black"></a>
+                                        <a class="bi-instagram" style="color: black"></a>
+                                    </div>
+                                    <p>795 Folsom Ave, Suite 600 San Francisco, CADGE 94107</p>
+                                    <button class="view-profile">View Profile</button>
+                                </div>
+
+                                <div class="docdoctor-card" style="background-color: #e7f4f9;">
+                                    <img src="Photos & icons/doc6.jpg" alt="Dr. Jessica">
+                                    <h2>Dr. Jessica</h2>
+                                    <p>Nursing</p>
+                                    <div class="docsocial-icons">
+                                        <a class="bi-facebook" style="color: black"></a>
+                                        <a class="bi-twitter" style="color: black"></a>
+                                        <a class="bi-instagram" style="color: black"></a>
+                                    </div>
+                                    <p>795 Folsom Ave, Suite 600 San Francisco, CADGE 94107</p>
+                                    <button class="view-profile">View Profile</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="docbody">
+                            <div class="doccontainer">
+                                <div class="docdoctor-card">
+                                    <img src="Photos & icons/doc4.jpg" alt="Dr. John">
+                                    <h2>Dr. John</h2>
+                                    <p>Dentist</p>
+                                    <div class="docsocial-icons">
+                                        <a class="bi-facebook" style="color: black"></a>
+                                        <a class="bi-twitter" style="color: black"></a>
+                                        <a class="bi-instagram" style="color: black"></a>
+                                    </div>
+                                    <p>795 Folsom Ave, Suite 600 San Francisco, CADGE 94107</p>
+                                    <button class="view-profile">View Profile</button>
+                                </div>
+
+                                <div class="docdoctor-card" style="background-color: #fdf3e6;">
+                                    <img src="Photos & icons/doc5.jpg" alt="Dr. Amelia">
+                                    <h2>Dr. Amelia</h2>
+                                    <p>Gynecologist</p>
+                                    <div class="docsocial-icons">
+                                        <a class="bi-facebook" style="color: black"></a>
+                                        <a class="bi-twitter" style="color: black"></a>
+                                        <a class="bi-instagram" style="color: black"></a>
+                                    </div>
+                                    <p>795 Folsom Ave, Suite 600 San Francisco, CADGE 94107</p>
+                                    <button class="view-profile">View Profile</button>
+                                </div>
+
+                                <div class="docdoctor-card">
+                                    <img src="Photos & icons/doc7.png" alt="Dr. Jack" style="background-color:white;">
+                                    <h2>Dr. Jack</h2>
+                                    <p>Dentist</p>
+                                    <div class="docsocial-icons">
+                                        <a class="bi-facebook" style="color: black"></a>
+                                        <a class="bi-twitter" style="color: black"></a>
+                                        <a class="bi-instagram" style="color: black"></a>
+                                    </div>
+                                    <p>795 Folsom Ave, Suite 600 San Francisco, CADGE 94107</p>
+                                    <button class="view-profile">View Profile</button>
+                                </div>
+
+                                <div class="docdoctor-card" style="background-color: #e7f4f9;">
+                                    <img src="Photos & icons/doc6.jpg" alt="Dr. Jessica">
+                                    <h2>Dr. Jessica</h2>
+                                    <p>Nursing</p>
+                                    <div class="docsocial-icons">
+                                        <a class="bi-facebook" style="color: black"></a>
+                                        <a class="bi-twitter" style="color: black"></a>
+                                        <a class="bi-instagram" style="color: black"></a>
+                                    </div>
+                                    <p>795 Folsom Ave, Suite 600 San Francisco, CADGE 94107</p>
+                                    <button class="view-profile">View Profile</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+        </section>
+
+        <section id="contact" class="section">
+            <div class="containerCU text-center">
+                <h1 style="font-size: 80px;">Contact Us</h1>
+                <form class="container">
+                    <input class="ipt" type="text" placeholder="Your Name" required>
+                    <input class="ipt" type="email" placeholder="Email" required>
+                    <input class="ipt" type="tel" placeholder="Phone" required>
+                    <textarea class="ipt" placeholder="Message" rows="10" required></textarea>
+                    <button class="BS" type="submit">Send Message</button>
+                </form>
+                <!-- <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3943.2487543785833!2d80.47106237501572!3d8.762650691288405!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xac9424cdf8a608ab%3A0x648cd994f854466a!2sWoocurs!5e0!3m2!1sen!2slk!4v1738255284749!5m2!1sen!2slk"
+                    width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"></iframe> -->
+            </div>
+        </section>
+        <footer>
+
+            <div class="foocontainer">
+                <div>
+                    <img class="lgimg2" src="Photos & icons/Logo.png">
+                </div>
+                <div class="footer-content">
+                    <div class="con">
+                        <h3>Contact Us</h3>
+                        <div clas="p">
+                            <p><i class="bi-mailbox"></i> Email:@email.com</p>
+                            <p><i class="bi bi-telephone-forward-fill"></i> Phone: +94 77 866 8356</p>
+                            <p><i class="bi-house-door"></i> Address: 12/A Main strret, Kandy</p>
+                            <p><i class="bi-whatsapp"></i> Whatsapp: +94 78 677 3021</p>
+                            <p><i class="bi-instagram"></i> Health Care @Kandy</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="footer-content">
+                    <h3 class="quick"> Quick Links</h3>
+                    <ul class="list">
+                        <li><a href="#home"> Home </a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#"> Services </a></li>
+                        <li><a href="#"> Contact us </a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="bottom-bar">
+                <p>&copy; 2024 Health Care.All rights reserved</p>
+            </div>
+
+        </footer>
+        <!-- <footer class="bg-dark text-white text-center">
+            <p>&copy; 2025 Health Care. All Rights Reserved</p>
+        </footer> -->
+    </main>
+    <script src="modern.js"></script>
+</body>
+
+</html>

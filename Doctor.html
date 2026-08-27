@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospitalty</title>
+    <link rel="stylesheet" href="dashstyle.css">
+    <link rel="stylesheet" type="text/css" href="about.css">
+    <link rel="stylesheet" type="text/css" href="footercss.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <link rel="stylesheet" href="bootstrp.css">
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+    <link rel="stylesheet" href="modern.css">
+</head>
+
+<body class="site-page">
+    <main class="All">
+        <nav class="navbar navbar-expand-lg fixed-top p-2 site-navbar" data-nav-target="navbarNav">
+            <div class="container-fluid">
+                <a href="Index.html" class="navbar-brand col-lg-8"><img src="Photos & icons/Logo.png" height="70px"></a>
+
+                <button class="navbar-toggler" type="button" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse " id="navbarNav">
+                    <!-----In this class there are lot of names those a costemized by the bootstrap if you saw that name they assigned some css style ---->
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="Index.html#home">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="Index.html#about">About Us</a></li>
+                        <li class="nav-item"><a class="nav-link" href="Index.html#Doctors">Doctors</a></li>
+                        <li class="nav-item"><a class="nav-link" href="Index.html#contact">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <button type="button" class="site-login-btn" onclick="loginRedirect()">Login</button>
+                    <!---In this button i used onclick event under that script window.location.href="html file name " if we click login it will open the file thate we mention in the href location-->
+                    <script>
+                        function loginRedirect() {
+                                        window.location.href = "login.html";
+                        }; 
+                    </script>
+                </div>
+            </div>
+
+        </nav>
+    </main>
+    <style>
+    /* Reset & base */
+    
+
+    /* Layout for doctor profile */
+    .profile-wrapper {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: start;
+      margin-top: 100px;
+      margin-bottom: 64px;
+    }
+
+    /* Desktop 3-column layout */
+    @media (min-width: 768px) {
+      .profile-wrapper {
+        grid-template-columns: 320px 1fr;
+        gap: 48px;
+      }
+    }
+
+    @media (min-width: 1440px) {
+      .containere{
+        max-width: 1440px;
+        padding: 32px 48px;
+      }
+    }
+
+    /* Profile image block */
+    .profile-image {
+      background: linear-gradient(180deg, #1da1f2 0%, #06b6d4 100%);
+      padding: 12px;
+      border-radius: 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Doctor details text block */
+    .profile-details {
+      max-width: 1000px;
+    }
+
+    .profile-details h1 {
+      font-weight: 600;
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+
+    .profile-details h2 {
+      font-weight: 400;
+      font-size: 20px;
+      color: #12518d;
+      margin-bottom: 24px;
+    }
+
+    /* Info list */
+    .info-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 32px 0;
+      color: #43567a;
+      font-weight: 400;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+    .info-list li {
+      margin-bottom: 8px;
+    }
+
+    /* Social follow section */
+    .follow-section {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-weight: 600;
+      font-size: 1rem;
+      margin-bottom: 16px;
+      color: #09243e;
+    }
+    .follow-section span {
+      white-space: nowrap;
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .social-icons a {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      color: white;
+      font-size: 20px;
+      transition: background-color 0.3s ease;
+    }
+    .social-icons a.facebook {
+      background-color: #3b5998;
+    }
+    .social-icons a.facebook:hover {
+      background-color: #2d4373;
+    }
+    .social-icons a.twitter {
+      background-color: #55acee;
+    }
+    .social-icons a.twitter:hover {
+      background-color: #2795e9;
+    }
+    .social-icons a.instagram {
+      background-color: #e4405f;
+    }
+    .social-icons a.instagram:hover {
+      background-color: #d81e5b;
+    }
+    .social-icons a.linkedin {
+      background-color: #e1306c;
+    }
+    .social-icons a.linkedin:hover {
+      background-color: #b12561;
+    }
+
+
+    /* Paragraph below profile */
+    .profile-text {
+      max-width: 1500px;
+      margin: 0 auto 64px;
+      color: #4a5568;
+      font-size: 24px;
+      line-height: 1.6;
+      padding: 0 24px;
+    }
+
+  </style>
+  <main class="containere">
+    <section class="profile-wrapper" aria-label="Doctor profile details">
+      <div class="profile-image">
+        <img
+          src="Photos & icons/doc8.avif"
+          alt="Professional portrait of David Seek, Orthopedic Surgeon"
+          width="320"
+          height="400"
+          loading="lazy"
+        />
+      </div>
+      <div class="profile-details">
+        <h1>Dr. G.C.M. Weerasooriya</h1>
+        <h2>MBBS,Diploma in Clinical Haematology</h2>
+        <ul class="info-list" aria-label="Doctor information and contacts">
+          <li><strong>Department:</strong> Orthopedic Surgeon</li>
+          <li><strong>Experience:</strong> 5 years</li>
+          <li><strong>Certifications:</strong> American Board of Neurological Surgery</li>
+          <li><strong>Practice Areas:</strong> Colombo,Kandy</li>
+          <li><strong>Phone:</strong> +94 215 5415</li>
+          <li><strong>Email:</strong> weera@gmail.com</li>
+          <li><strong>Fax:</strong>51-345-45621</li>
+        </ul>
+
+        <div class="follow-section">
+          <span>Follow On :</span>
+          <nav class="social-icons" aria-label="Social media links">
+            <a class="facebook" href="#" aria-label="Facebook" title="Facebook" target="_blank" rel="noopener">
+              <span class="material-icons">facebook</span>
+            </a>
+            <a class="twitter" href="#" aria-label="Twitter" title="Twitter" target="_blank" rel="noopener">
+              <span class="material-icons">twitter</span>
+            </a>
+            <a class="instagram" href="#" aria-label="Instagram" title="Instagram" target="_blank" rel="noopener">
+              <span class="material-icons">instagram</span>
+            </a>
+            <a class="linkedin" href="#" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener">
+              <span class="material-icons">linkedin</span>
+            </a>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <section class="profile-text" aria-label="Additional information about the doctor">
+      <p>
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque a dolor laoreet, pretium eros commodo, molestie erat. Nullam convallis et odio feugiat egestas.
+        Phasellus nec tellus nisi. Cras bibendum, neque eget finibus luctus, nibh ligula ullamcorper dui, eu aliquet augue lacus nec lorem. Vivamus dictum nisi urna, sed
+        suscipit ex pulvinar a.
+      </p>
+    </section>
+    <div class="jst p-2" style="background-image: url(Photos\ &\ icons/Doc.jpg) ;  background-size: cover;"> 
+<main class="container" role="main" >
+    <form aria-label="Book an appointment form">
+      <input type="text" aria-label="Name" name="name" id="name" placeholder="Name" required autocomplete="name" />
+
+      
+
+      <select aria-label="kalpani" required>
+        <option value="" disabled selected>Select Specialist</option>
+        <option>Surgeon</option>
+        <option>Physiotherapist</option>
+        <option>Dermatologist</option>
+        <option>Dentist</option>
+      </select>
+      <input type="date" aria-label="date" name="date" placeholder="date" required autocomplete="date" />
+      
+
+      <select aria-label="Select Time" required>
+        <option value="" disabled selected id="time">Select Time</option>
+        <option value="9:00 AM">9:00 AM</option>
+        <option value="11:00 AM">11:00 AM</option>
+        <option value="2:00 PM">2:00 PM</option>
+        <option value="4:00PM">4:00 PM</option>
+      </select>
+
+      <button type="submit" aria-label="appointment" onclick="book()">Book An Appointment</button>
+            <button type="submit" aria-label="kalpani" onclick="book()">Book An Appointment</button>
+    </form>
+    </form>
+    </main>
+    </div>
+
+  </main>
+  <script>
+
+            function book() {
+                const Data = {
+                    name: document.getElementById('name').value,
+                    time: document.getElementById('time').value,
+                    date: document.getElementById('date').value
+                };
+
+                
+                let appointments = JSON.parse(localStorage.getItem('appointments')) || [];
+
+                
+                appointments.push(Data);
+
+                
+                localStorage.setItem('appointments', JSON.stringify(appointments));
+
+                alert("Appointment saved!");
+  
+                
+            }
+</script>
+  
+  <style>
+    
+
+
+
+    /* Form styles */
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    select,
+    input[type="text"],
+    input[type="email"] {
+      width: 100%;
+      border: none;
+      border-radius: 8px;
+      background-color: #282626;
+      padding: 0.9rem 1rem;
+      font-size: 1rem;
+      color: #475569;
+      font-weight: 500;
+      transition: background-color 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+
+    select:hover,
+    input[type="text"]:hover,
+    input[type="email"]:hover,
+    select:focus,
+    input[type="text"]:focus,
+    input[type="email"]:focus {
+      outline: none;
+      background-color: #ffc7c7;
+      box-shadow: 0 0 6px rgba(14, 79, 171, 0.6);
+    }
+
+    select option {
+      color: #1a2a44;
+    }
+
+    /* Two-column row for name and email */
+    .row-two {
+      display: flex;
+      gap: 1rem;
+    }
+    .row-two > * {
+      flex: 1;
+    }
+
+    /* Button */
+    button {
+      background-color: #0f1e3e;
+      color: #f10a0a;
+      border: none;
+      border-radius: 8px;
+      padding: 1.2rem;
+      font-size: 1.125rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+      width: 100%;
+      user-select: none;
+    }
+    button:hover,
+    button:focus {
+      background-color: #c8152d;
+      outline: none;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px hsla(357, 96%, 47%, 0.874);
+    }
+    button:active {
+      transform: translateY(0);
+      box-shadow: none;
+    }
+
+    /* Select dropdown arrow override (subtle) */
+    select {
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg fill='none' stroke='%23475669' stroke-width='2' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      background-size: 1em;
+      cursor: pointer;
+    }
+
+    @media (min-width: 768px) and (max-width: 1439px) {
+      .container {
+        max-width: 600px;
+        margin-top: 4rem;
+        margin-bottom: 5rem;
+      }
+      h1 {
+        font-size: 2.5rem;
+      }
+      p.subtitle {
+        font-size: 1.125rem;
+      }
+    }
+
+    @media (min-width: 1440px) {
+      .container {
+        max-width: 640px;
+        margin: 5rem auto 6rem;
+      }
+    }
+  </style>
+
+
+    <script src="modern.js"></script>
+</body>
+</html>
+

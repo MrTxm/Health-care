@@ -1,0 +1,192 @@
+@media (min-width:320px) {
+
+    .content {
+        width: 0px;
+    }
+    .login-register{
+        padding-left: -20px;
+        text-align: left;
+    }
+    
+}
+
+/*LOGIN FORM CSS*/
+
+.container{
+    margin-top: -10px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 50.3%;
+    height: 441px;
+    background: url("Photos & icons/admin.avif") no-repeat;
+    background-size: cover;
+    background-position: center;
+}
+.container .content{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 52%;
+    height: 100%;
+    color: white;
+    font-size: 55px;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.container .logreg-box{
+    position: absolute; 
+    top: 0;
+    right: 0;
+    width: calc(100% - 52%);
+    height: 100%;
+    overflow: hidden;
+}
+.logreg-box .form-box{
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background : transparent;
+    backdrop-filter: blur(5px);
+    
+}
+.slct{
+    padding: 5px 120px;
+}
+/*this is the part that i assigned in the js file. this is the position that i set for the sign in page */
+.logreg-box .form-box.login{ 
+    transform: translateX(0);
+    transition: transform .6s ease;
+    transition-delay: 0s;
+}
+/*when you click the signup link it will work under that i provide in the js code check.   if you click it this container will move 430px right side and hidden*/
+.logreg-box.active .form-box.login{
+    transform: translateX(430px);
+    transition-delay: 0s;
+}
+/*this one for the signup container this is the position that i assigned for this */
+.logreg-box .form-box.Register{
+    transform: translateX(430px);
+    transition: transform .6s ease;
+    transition-delay: 0s;
+}
+/*if you click signin it will come to the signup page position */
+.logreg-box.active .form-box.Register{
+    transform: translateX(0);
+    transition-delay: 0s;
+}
+
+form{
+    /*border: solid 2px black;*/
+    padding: 10px;
+    padding-left: 15px;
+    padding-right: 15px;
+    height: 420px;
+
+}
+.form-box h2{
+    font-size: 32px;
+    text-align: center;
+    color: black;
+    
+}
+.form-box .input-box{
+    position: relative;
+    width: 340px;
+    height: 40px;
+    border-bottom: 2px solid black;
+    padding-bottom: 5px;
+    margin: 30px 0;
+}
+.input-box input{
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-size: 16px;
+    color: black;
+}
+.input-box label{
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    font-size: 16px;
+    font-weight: 500;
+    pointer-events: none;
+    color: black;
+}
+.input-box input:focus~label,
+.input-box input:valid~label{
+    top: -5px;
+}
+
+.form-box .remeber-forget{
+    font-size: 14px;
+    font-weight: 500;
+    margin: -15px 0 15px;
+    display: flex;
+    justify-content: space-between;
+    color: black;
+}
+
+.remeber-forget label input{
+    accent-color: black;
+    margin-right: 3px;
+}
+.remeber-forget a{
+    color: black;
+    text-decoration: none;
+}
+.remeber-forget a:hover{
+    text-decoration: underline;
+}
+.btnSI{
+    width: 100%;
+    height: 35px;
+    padding: 5px;
+    background-color: blue;
+}
+.form-box  .login-register{
+    font-size: 14.5px;
+    text-align: center;
+    font-weight: 500;
+    margin-top: 25px;
+    color: black;
+}
+.login-register p a{
+    font-weight: 600;
+    text-decoration: none;
+}
+.login-register p a:hover{
+    text-decoration: underline;
+}
+
+/*doctor*/
+
+.form-group {
+    margin-bottom: 15px;
+  }
+  input, select, textarea {
+    width: 100%;
+    padding: 8px;
+  }
+  .tabs {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+  }
+  .tabs div {
+    font-weight: bold;
+    cursor: pointer;
+  }
+  .active-tab {
+    color: blue;
+    border-bottom: 2px solid blue;
+    padding-bottom: 5px;
+  }

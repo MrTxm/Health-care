@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="dashstyle.css">
+    <link rel="stylesheet" href="Appoinment.css">
+    <link rel="stylesheet" href="bootstrp.css">
+    <link rel="stylesheet" href="modern.css">
+</head>
+
+<body class="site-page appointment-page">
+    <nav class="navbar navbar-expand-lg fixed-top p-0 site-navbar" data-nav-target="navbarNav">
+        <div class="container-fluid">
+            <a href="Index.html" class="navbar-brand col-lg-8"><img src="Photos & icons/Logo.png" height="70px"></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="Index.html#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Index.html#about">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Index.html#service">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Index.html#contact">Contacts Us</a></li>
+                </ul>
+            </div>
+            <div>
+                <button type="button" class="site-login-btn" onclick="loginRedirect()">Login</button>
+                <script>
+                    function loginRedirect() {
+                                window.location.href = "login.html";
+                    }; 
+                </script>
+            </div>
+        </div>
+    </nav>
+    <br><br><br><br>
+        <form class="col-form-label-lg form-control-sm">
+            <h2 class="form-label">Patient Appointment form</h2>
+
+            <label>First Name </label>
+            <input type="text"><br>
+            <label>Last Name </label>
+            <input type="text"><br>
+            <label>Date of Birth </label>
+            <input type="date"><br>
+            <label>Age </label>
+            <input type="text"><br>
+            <label>NIC </label>
+            <input type="text"><br>
+            <label>Appointment </label>
+            <select>
+                <option value="">8am - 12pm</option>
+                <option value="">1pm - 5pm</option>
+                <option value="">5pm - 12am</option>
+            </select><br>
+            <label>Channelling</label>
+            <select>
+                <option value=""></option>
+                <option value=""></option>
+                <option value=""></option>
+            </select><br>
+            <label>Room </label>
+            <select>
+                <option value="">NO 1</option>
+                <option value="">NO 2</option>
+                <option value="">NO 3</option>
+                <option value="">NO 4</option>
+                <option value="">NO 5</option>
+            </select><br>
+            <label>Doctor </label> </label>
+            <select>
+                <option value="">Dr.Ahamed</option>
+                <option value="">Dr.Razeen</option>
+                <option value="">Dr.Sameera</option>
+                <option value="">Dr.Nusha</option>
+                <option value="">Dr.Nuha</option>
+                <option value="">Dr.Kumarasiri</option>
+            </select><br>
+            <label>Email </label>
+            <input type="email" autocomplete="email"><br>
+            <label>Contact Number </label>
+            <input type="tel" inputmode="tel"><br>
+            <label>Advance Payment </label>
+            <input type="number"><br>
+            <label>Card Number</label>
+            <input type="text" inputmode="numeric" autocomplete="cc-number"><br>
+            <label>CI Date</label>
+            <input type="date"><br><br>
+
+            <button>Confirm Appointment</button><br><br>
+
+            <label>Patient ID No:</label>
+            <input type="number">
+
+
+        </form>
+    <script src="modern.js"></script>
+</body>
+
+</html>

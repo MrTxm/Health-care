@@ -1,0 +1,28 @@
+.forms{
+    align-content: center;
+    align-items: center;
+    margin-left:150px;
+}
+
+
+.form-group {
+    margin-bottom: 5px;
+  }
+  input, select, textarea {
+    width: 100%;
+    padding: 8px;
+  }
+  .tabs {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+  }
+  .tabs div {
+    font-weight: bold;
+    cursor: pointer;
+  }
+  .active-tab {
+    color: blue;
+    border-bottom: 2px solid blue;
+    padding-bottom: 5px;
+  }

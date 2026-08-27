@@ -1,0 +1,91 @@
+.navbar{
+    background-color:rgb(8, 37, 145);
+    color: white;
+}
+.bi-telephone-forward-fill::before { content: "\f5b5"; }
+.bi-mailbox::before { content: "\f47c"; }
+.bi-house-door::before { content: "\f423"; }
+.bi-whatsapp::before { content: "\f618"; }
+.bi-instagram::before { content: "\f437"; }
+.lgimg2 {
+    height: 150px;
+    width: 300px;
+    margin-top: 25%;
+    
+}
+.footer-content h3{
+    width: 200px;
+    color: white;
+    margin-top: 25px;
+}
+
+.footer-content ul{
+    text-align: center;
+    color: white;
+    margin-bottom: 25px;
+}
+.footer-content ul li{
+margin-bottom: 25px;
+}
+.footer-content p{
+    color: white;
+}
+footer {
+    background-color:rgb(8, 37, 145);
+}
+.bottom-bar{
+    background: lightblue;
+    text-align: center;
+    
+}
+.bottom-bar p{
+ color: #343434;
+ margin: 0;
+ font-size: 16px;
+}
+.list{
+    padding: 0;
+}
+.list li{
+    
+    text-align: center;
+    list-style-type: none;
+    
+    position: relative;
+}
+.list li a {
+    color: white;
+}
+
+.list li::before{
+    content: '';
+    position: absolute;
+    transform: translate(-50%,-50%);
+    left: 50%;
+    top: 100% ;
+    width: 0;
+    height: 2px;
+    background: lightblue;
+    transition-duration: .5s;
+}
+.list li:hover::before{
+    width:70px;
+    }
+.quick {
+    text-align: center;
+}
+
+
+.foocontainer{
+    margin-top: auto;
+    display: flex;
+    justify-content: space-around;
+}
+/* .footer{
+    width: 20%;
+}
+.footer-content p{
+    width: 400px;
+    margin-top: auto;
+    
+} */
